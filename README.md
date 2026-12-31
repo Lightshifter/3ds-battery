@@ -8,7 +8,7 @@ A standalone battery monitor for the New Nintendo 3DS. It shows the exact batter
 
 - **Version:** 1.0
 - **Title ID:** `000400000F3B7100`
-- **Console:** New Nintendo 3DS only. Tested on a New Nintendo 3DS XL.
+- **Console:** New Nintendo 3DS only. Confirmed working on a New Nintendo 3DS XL.
 - **Author:** Lightshifter
 - **License:** MIT
 
@@ -35,10 +35,10 @@ Standalone battery monitor for the Nintendo 3DS.
 ```sh
 make
 python3 verify_cia.py
-make preview
+make screenshots-host
 ```
 
-`preview.png` is a host-rendered preview using simulated readings.
+`make screenshots-host` renders the screens on a computer using simulated readings.
 
 ## Controls
 
@@ -50,8 +50,12 @@ make preview
 The app polls hardware once per second. Exact battery percentage comes from MCU; if unavailable, PTM provides an approximate five-level fallback.
 Voltage is calculated as `raw * 5.0 / 256.0`, as documented by 3dbrew for MCUHWC:GetBatteryVoltage. libctru describes this approximately as 20 mV increments.
 
-Time to Full Charge and Play Time Left are available immediately using New 3DS XL estimates. After a 2% change in the current power mode, the estimate blends in the measured rate. Changing between charging and battery power restarts rate tracking. The voltage guide is a general reference, not a battery health test.
+Time to Full Charge and Play Time Left are available immediately using New 3DS XL estimates. After a 2% change in the current power mode, the estimate blends in the measured rate. Changing between charging and battery power restarts rate tracking. The voltage guide is a general reference, not a battery health check.
 
 ## Third-party notices
 
 The app code is MIT licensed (see LICENSE). It is built with devkitARM and libctru (zlib license). The bitmap fonts are rasterised from Barlow (and, where used, Rajdhani or Marcellus), which are licensed under the SIL Open Font License 1.1; see licenses/OFL-1.1.txt.
+
+## Disclaimer
+
+Unofficial homebrew, use at your own risk. Not affiliated with Nintendo.
